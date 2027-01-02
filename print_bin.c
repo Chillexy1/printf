@@ -6,9 +6,10 @@
  *Description: binary function
  */
 
-void print_bin(unsigned long n, char *buffer, int *index) {
-  if (n > 1)
-    print_bin(n / 2, buffer, index);
+void print_bin(unsigned long n, char *buffer, int *index, int *count)
+{
+	if (n > 1)
+		print_bin(n / 2, buffer, index, count);
 
-  store_buffer('0' + (n % 2), buffer, index);
+	store_buffer('0' + (n % 2), buffer, index, count);
 }
