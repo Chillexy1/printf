@@ -6,9 +6,10 @@
  *Description: prints an unsigned int value
  */
 
-void print_unsigned_lng(unsigned long n, char *buffer, int *index) {
-  if (n >= 10)
-    print_unsigned_lng(n / 10, buffer, index);
+void print_unsigned_lng(unsigned long n, char *buffer, int *index, int *count)
+{
+	if (n >= 10)
+		print_unsigned_lng(n / 10, buffer, index, count);
 
-  store_buffer('0' + (n % 10), buffer, index);
+	store_buffer('0' + (n % 10), buffer, index, count);
 }
