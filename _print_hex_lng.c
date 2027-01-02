@@ -6,17 +6,18 @@
  *Description: prints the hexadecimal unsigned long value in lowercase
  */
 
-void _print_hex_lng(unsigned long n, char *buffer, int *index) {
-  unsigned long digit;
+void _print_hex_lng(unsigned long n, char *buffer, int *index, int *count)
+{
+	unsigned long digit;
 
-  if (n >= 16)
-    _print_hex_lng(n / 16, buffer, index);
+	if (n >= 16)
+		_print_hex_lng(n / 16, buffer, index, count);
 
-  digit = n % 16;
+	digit = n % 16;
 
-  if (digit < 10)
-    store_buffer('0' + digit, buffer, index);
+	if (digit < 10)
+		store_buffer('0' + digit, buffer, index, count);
 
-  else
-    store_buffer('a' + (digit - 10), buffer, index);
+	else
+		store_buffer('a' + (digit - 10), buffer, index, count);
 }
